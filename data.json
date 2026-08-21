@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-21 22:59:19",
+  "generated_at": "2026-08-21 23:04:33",
   "program": {
     "program": {
       "name": "四分化训练",
@@ -215,28 +215,104 @@
     }
   },
   "derived": {
-    "this_week_count": 0,
+    "this_week_count": 1,
     "plan_target": 4,
-    "last_workout": null,
-    "latest_weight": null,
-    "today_calories": 0,
-    "today_protein": 0,
-    "today_meals_count": 0,
-    "today_target": null
+    "last_workout": {
+      "id": 1,
+      "date": "2026-08-21",
+      "day_type": "A",
+      "status": "confirmed",
+      "duration_min": null,
+      "set_count": 4
+    },
+    "latest_weight": 72.5,
+    "weight_7d_avg": 72.5,
+    "today_calories": 450.0,
+    "today_protein": 30.0,
+    "today_meals_count": 1,
+    "today_target": {
+      "id": 1,
+      "date": "2026-08-21",
+      "calories": 2500.0,
+      "protein_g": 150.0,
+      "carbs_g": 250.0,
+      "fat_g": 80.0
+    }
   },
-  "recent_workouts": [],
+  "recent_workouts": [
+    {
+      "id": 1,
+      "date": "2026-08-21",
+      "day_type": "A",
+      "status": "confirmed",
+      "duration_min": null,
+      "set_count": 4
+    }
+  ],
   "e1rm_trend": {
-    "平板杠铃卧推": [],
+    "平板杠铃卧推": [
+      {
+        "date": "2026-08-21",
+        "e1rm": 72.0
+      }
+    ],
     "杠铃深蹲": [],
     "罗马尼亚硬拉": [],
     "站姿杠铃推举": [],
     "引体向上": [],
     "杠铃划船": []
   },
-  "weekly_sets": [],
-  "body_metrics": [],
-  "diet_targets": [],
-  "meal_log": [],
+  "weekly_sets": [
+    {
+      "week": "2026-W33",
+      "muscle_group": "chest",
+      "hard_sets": 3,
+      "tonnage": 960.0
+    },
+    {
+      "week": "2026-W33",
+      "muscle_group": "triceps",
+      "hard_sets": 1,
+      "tonnage": 360.0
+    }
+  ],
+  "body_metrics": [
+    {
+      "id": 1,
+      "date": "2026-08-21",
+      "weight_kg": 72.5,
+      "body_fat_pct": null,
+      "waist_cm": null,
+      "chest_cm": null,
+      "arm_cm": null,
+      "thigh_cm": null,
+      "resting_hr": 58
+    }
+  ],
+  "diet_targets": [
+    {
+      "id": 1,
+      "date": "2026-08-21",
+      "calories": 2500.0,
+      "protein_g": 150.0,
+      "carbs_g": 250.0,
+      "fat_g": 80.0
+    }
+  ],
+  "meal_log": [
+    {
+      "id": 1,
+      "date": "2026-08-21",
+      "meal_type": "breakfast",
+      "food": "燕麦+鸡蛋",
+      "calories": 450.0,
+      "protein_g": 30.0,
+      "carbs_g": 55.0,
+      "fat_g": 12.0,
+      "note": null,
+      "created_at": "2026-08-21 15:04:09"
+    }
+  ],
   "exercises": [
     {
       "id": 1,
