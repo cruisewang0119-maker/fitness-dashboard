@@ -1,0 +1,540 @@
+{
+  "generated_at": "2026-08-21 22:59:19",
+  "program": {
+    "program": {
+      "name": "四分化训练",
+      "schedule": "4 练 3 休",
+      "days": [
+        {
+          "id": "A",
+          "name": "胸 + 三头",
+          "weekday": "周一",
+          "exercises": [
+            {
+              "name": "平板杠铃卧推",
+              "sets_reps": "4 × 5-8",
+              "rpe": "7-8",
+              "rest": "3 min"
+            },
+            {
+              "name": "上斜哑铃卧推",
+              "sets_reps": "3 × 8-12",
+              "rpe": 8,
+              "rest": "2 min"
+            },
+            {
+              "name": "双杠臂屈伸（前倾）",
+              "sets_reps": "3 × 8-12",
+              "rpe": 8,
+              "rest": "2 min"
+            },
+            {
+              "name": "蝴蝶机夹胸 / 绳索夹胸",
+              "sets_reps": "3 × 12-15",
+              "rpe": 9,
+              "rest": "90 s"
+            },
+            {
+              "name": "窄距卧推 或 仰卧臂屈伸",
+              "sets_reps": "3 × 8-12",
+              "rpe": 8,
+              "rest": "2 min"
+            },
+            {
+              "name": "绳索下压",
+              "sets_reps": "3 × 12-15",
+              "rpe": 9,
+              "rest": "60 s"
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "name": "背 + 二头",
+          "weekday": "周二",
+          "exercises": [
+            {
+              "name": "引体向上（负重）或 高位下拉",
+              "sets_reps": "4 × 6-10",
+              "rpe": 8,
+              "rest": "3 min"
+            },
+            {
+              "name": "杠铃划船 或 T杠划船",
+              "sets_reps": "4 × 6-10",
+              "rpe": 8,
+              "rest": "3 min"
+            },
+            {
+              "name": "坐姿绳索划船（窄握）",
+              "sets_reps": "3 × 10-12",
+              "rpe": 8,
+              "rest": "2 min"
+            },
+            {
+              "name": "单臂哑铃划船",
+              "sets_reps": "3 × 10-12",
+              "rpe": 8,
+              "rest": "90 s"
+            },
+            {
+              "name": "直臂下压",
+              "sets_reps": "2 × 12-15",
+              "rpe": 9,
+              "rest": "60 s"
+            },
+            {
+              "name": "杠铃弯举",
+              "sets_reps": "3 × 8-12",
+              "rpe": 8,
+              "rest": "90 s"
+            },
+            {
+              "name": "锤式弯举",
+              "sets_reps": "3 × 10-15",
+              "rpe": 9,
+              "rest": "60 s"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "name": "腿 + 核心",
+          "weekday": "周四",
+          "exercises": [
+            {
+              "name": "杠铃深蹲",
+              "sets_reps": "4 × 5-8",
+              "rpe": "7-8",
+              "rest": "3-4 min"
+            },
+            {
+              "name": "罗马尼亚硬拉 (RDL)",
+              "sets_reps": "3 × 8-10",
+              "rpe": 8,
+              "rest": "3 min"
+            },
+            {
+              "name": "保加利亚分腿蹲",
+              "sets_reps": "3 × 10-12/腿",
+              "rpe": 8,
+              "rest": "2 min"
+            },
+            {
+              "name": "腿举 或 哈克深蹲",
+              "sets_reps": "3 × 10-15",
+              "rpe": 8,
+              "rest": "2 min"
+            },
+            {
+              "name": "坐姿腿弯举",
+              "sets_reps": "3 × 12-15",
+              "rpe": 9,
+              "rest": "90 s"
+            },
+            {
+              "name": "站姿提踵",
+              "sets_reps": "4 × 12-20",
+              "rpe": 9,
+              "rest": "60 s"
+            },
+            {
+              "name": "悬垂举腿 + 死虫式",
+              "sets_reps": "3 × 力竭",
+              "rpe": null,
+              "rest": "60 s"
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "name": "肩 + 手臂",
+          "weekday": "周五",
+          "exercises": [
+            {
+              "name": "站姿杠铃推举",
+              "sets_reps": "4 × 6-10",
+              "rpe": 8,
+              "rest": "3 min"
+            },
+            {
+              "name": "哑铃侧平举",
+              "sets_reps": "4 × 12-20",
+              "rpe": 9,
+              "rest": "60 s"
+            },
+            {
+              "name": "绳索面拉",
+              "sets_reps": "3 × 15-20",
+              "rpe": 9,
+              "rest": "60 s"
+            },
+            {
+              "name": "反向蝴蝶机",
+              "sets_reps": "3 × 15-20",
+              "rpe": 9,
+              "rest": "60 s"
+            },
+            {
+              "name": "斜托弯举",
+              "sets_reps": "3 × 10-12",
+              "rpe": 8,
+              "rest": "90 s"
+            },
+            {
+              "name": "过顶臂屈伸",
+              "sets_reps": "3 × 10-12",
+              "rpe": 8,
+              "rest": "90 s"
+            },
+            {
+              "name": "绳索弯举 + 下压（超级组）",
+              "sets_reps": "2 轮 × 15",
+              "rpe": 9,
+              "rest": "90 s"
+            }
+          ]
+        }
+      ],
+      "progressive_overload": {
+        "rule": "双重递增",
+        "steps": [
+          "从目标次数区间下限开始",
+          "同样重量尽量多做 1 次",
+          "所有组达上限时加重（上肢 +2.5kg，下肢 +5kg）"
+        ],
+        "stall_rule": "连续 3 次无进步 → 减重 10% 重爬",
+        "deload": "每 6 周减载一周（重量保持，组数砍半）"
+      },
+      "deload_triggers": [
+        "关节持续酸痛",
+        "静息心率比基线高 5 bpm 以上",
+        "连续两次训练 e1RM 下滑",
+        "睡眠质量明显变差"
+      ]
+    }
+  },
+  "derived": {
+    "this_week_count": 0,
+    "plan_target": 4,
+    "last_workout": null,
+    "latest_weight": null,
+    "today_calories": 0,
+    "today_protein": 0,
+    "today_meals_count": 0,
+    "today_target": null
+  },
+  "recent_workouts": [],
+  "e1rm_trend": {
+    "平板杠铃卧推": [],
+    "杠铃深蹲": [],
+    "罗马尼亚硬拉": [],
+    "站姿杠铃推举": [],
+    "引体向上": [],
+    "杠铃划船": []
+  },
+  "weekly_sets": [],
+  "body_metrics": [],
+  "diet_targets": [],
+  "meal_log": [],
+  "exercises": [
+    {
+      "id": 1,
+      "name": "平板杠铃卧推",
+      "alias": "卧推,bench,平推,平板卧推",
+      "muscle_group": "chest",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 2,
+      "name": "上斜哑铃卧推",
+      "alias": "上斜卧推,上斜,incline db press,上斜哑铃",
+      "muscle_group": "chest",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 3,
+      "name": "双杠臂屈伸",
+      "alias": "臂屈伸,dips,双杠",
+      "muscle_group": "chest",
+      "is_compound": 1,
+      "unit": "bodyweight",
+      "increment": 2.5
+    },
+    {
+      "id": 4,
+      "name": "蝴蝶机夹胸",
+      "alias": "夹胸,蝴蝶机,飞鸟夹胸,chest fly",
+      "muscle_group": "chest",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 5,
+      "name": "绳索夹胸",
+      "alias": "绳索飞鸟,cable fly",
+      "muscle_group": "chest",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 6,
+      "name": "窄距卧推",
+      "alias": "窄推,close grip bench",
+      "muscle_group": "triceps",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 7,
+      "name": "仰卧臂屈伸",
+      "alias": "臂屈伸杠铃,skull crusher,碎颅",
+      "muscle_group": "triceps",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 8,
+      "name": "绳索下压",
+      "alias": "下压,pushdown,绳索三头",
+      "muscle_group": "triceps",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 9,
+      "name": "引体向上",
+      "alias": "引体,pull up,负重引体",
+      "muscle_group": "back",
+      "is_compound": 1,
+      "unit": "bodyweight",
+      "increment": 2.5
+    },
+    {
+      "id": 10,
+      "name": "高位下拉",
+      "alias": "下拉,lat pulldown,背阔下拉",
+      "muscle_group": "back",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 11,
+      "name": "杠铃划船",
+      "alias": "划船,barbell row,俯身划船",
+      "muscle_group": "back",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 12,
+      "name": "T杠划船",
+      "alias": "t杠,t bar row",
+      "muscle_group": "back",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 13,
+      "name": "坐姿绳索划船",
+      "alias": "坐姿划船,seated row,窄握划船",
+      "muscle_group": "back",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 14,
+      "name": "单臂哑铃划船",
+      "alias": "单臂划船,db row,哑铃划船",
+      "muscle_group": "back",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 15,
+      "name": "直臂下压",
+      "alias": "直臂,straight arm pulldown",
+      "muscle_group": "back",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 16,
+      "name": "杠铃弯举",
+      "alias": "弯举,barbell curl,二头弯举",
+      "muscle_group": "biceps",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 17,
+      "name": "锤式弯举",
+      "alias": "锤式,hammer curl",
+      "muscle_group": "biceps",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 18,
+      "name": "杠铃深蹲",
+      "alias": "深蹲,squat,杠铃蹲",
+      "muscle_group": "legs",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 5.0
+    },
+    {
+      "id": 19,
+      "name": "罗马尼亚硬拉",
+      "alias": "rdl,硬拉,romanian deadlift",
+      "muscle_group": "legs",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 5.0
+    },
+    {
+      "id": 20,
+      "name": "保加利亚分腿蹲",
+      "alias": "分腿蹲,bulgarian split squat,保加利亚蹲",
+      "muscle_group": "legs",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 5.0
+    },
+    {
+      "id": 21,
+      "name": "腿举",
+      "alias": "腿举,leg press",
+      "muscle_group": "legs",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 5.0
+    },
+    {
+      "id": 22,
+      "name": "哈克深蹲",
+      "alias": "哈克,hack squat",
+      "muscle_group": "legs",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 5.0
+    },
+    {
+      "id": 23,
+      "name": "坐姿腿弯举",
+      "alias": "腿弯举,leg curl",
+      "muscle_group": "legs",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 24,
+      "name": "站姿提踵",
+      "alias": "提踵,calf raise",
+      "muscle_group": "legs",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 5.0
+    },
+    {
+      "id": 25,
+      "name": "悬垂举腿",
+      "alias": "举腿,hanging leg raise",
+      "muscle_group": "core",
+      "is_compound": 0,
+      "unit": "bodyweight",
+      "increment": 2.5
+    },
+    {
+      "id": 26,
+      "name": "死虫式",
+      "alias": "死虫,dead bug",
+      "muscle_group": "core",
+      "is_compound": 0,
+      "unit": "bodyweight",
+      "increment": 2.5
+    },
+    {
+      "id": 27,
+      "name": "站姿杠铃推举",
+      "alias": "推举,ohp,overhead press,杠铃肩推",
+      "muscle_group": "shoulders",
+      "is_compound": 1,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 28,
+      "name": "哑铃侧平举",
+      "alias": "侧平举,lateral raise",
+      "muscle_group": "shoulders",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 29,
+      "name": "绳索面拉",
+      "alias": "面拉,face pull",
+      "muscle_group": "shoulders",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 30,
+      "name": "反向蝴蝶机",
+      "alias": "反向飞鸟,reverse fly,后束飞鸟",
+      "muscle_group": "shoulders",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 31,
+      "name": "斜托弯举",
+      "alias": "斜托,preacher curl,牧师凳弯举",
+      "muscle_group": "biceps",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 32,
+      "name": "过顶臂屈伸",
+      "alias": "过顶三头,overhead triceps",
+      "muscle_group": "triceps",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 33,
+      "name": "绳索弯举",
+      "alias": "绳索二头,cable curl",
+      "muscle_group": "biceps",
+      "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    }
+  ],
+  "prs": []
+}

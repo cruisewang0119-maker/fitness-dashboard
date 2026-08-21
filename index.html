@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness · 训练看板</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --border: #30363d;
+    --text: #c9d1d9; --muted: #8b949e; --accent: #58a6ff;
+    --green: #3fb950; --red: #f85149; --orange: #d2991d; --purple: #a371f7;
+    --teal: #39d353;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #161b22, #1a1f35 60%, #0d1525);
+    border-bottom: 1px solid var(--border); padding: 28px 24px; text-align:center;
+  }
+  header h1 { font-size: 1.6em; font-weight: 800; letter-spacing:-0.5px; }
+  header .sub { color: var(--muted); font-size: 0.9em; margin-top: 4px; }
+  .tab-nav {
+    position: sticky; top:0; z-index:100; background: var(--bg);
+    border-bottom: 1px solid var(--border); display:flex; overflow-x:auto;
+  }
+  .tab-btn {
+    padding: 12px 20px; font-size:0.92em; font-weight:600; color:var(--muted);
+    background:none; border:none; cursor:pointer; white-space:nowrap;
+    border-bottom:2px solid transparent; font-family:inherit;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  .container { max-width: 1100px; margin:0 auto; padding: 24px 20px; }
+  .grid { display:grid; gap:16px; margin-bottom:20px; }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); }
+  .card {
+    background: var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:20px;
+  }
+  .card h3 { font-size:0.95em; margin-bottom:14px; color:var(--muted); font-weight:600; }
+  .stat-card { text-align:center; }
+  .stat-num { font-size:2em; font-weight:800; }
+  .stat-num.green { color: var(--green); }
+  .stat-num.blue { color: var(--accent); }
+  .stat-num.orange { color: var(--orange); }
+  .stat-num.purple { color: var(--purple); }
+  .stat-label { color: var(--muted); font-size:0.82em; }
+  table { width:100%; border-collapse:collapse; font-size:0.88em; margin:8px 0; }
+  th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; }
+  th { background: var(--surface); color:var(--muted); font-size:0.78em; text-transform:uppercase; letter-spacing:0.5px; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:11px; font-size:0.75em; font-weight:600; }
+  .badge-g { background:rgba(63,185,80,0.15); color:var(--green); }
+  .badge-r { background:rgba(248,81,73,0.15); color:var(--red); }
+  .badge-o { background:rgba(210,153,29,0.15); color:var(--orange); }
+  .empty { text-align:center; color:var(--muted); padding:30px; }
+  .chart-wrap { position:relative; height:280px; }
+  .prog-day { margin-bottom:20px; }
+  .prog-day h4 { color:var(--accent); margin-bottom:6px; font-size:1.05em; }
+  .prog-day .meta { color:var(--muted); font-size:0.82em; margin-bottom:8px; }
+  .prog-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); font-size:0.88em; }
+  .prog-row:last-child { border-bottom:none; }
+  .prog-row .ex { font-weight:600; }
+  .prog-row .detail { color:var(--muted); }
+  .rpe-tag { color:var(--orange); font-size:0.8em; }
+  footer { text-align:center; color:var(--muted); font-size:0.78em; padding:20px; border-top:1px solid var(--border); }
+  .diet-bar { height:10px; background:var(--border); border-radius:5px; overflow:hidden; margin:6px 0; }
+  .diet-bar > div { height:100%; border-radius:5px; transition:width .3s; }
+  @media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .chart-wrap { height:220px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>💪 Fitness · 训练看板</h1>
+  <div class="sub" id="header-sub">加载中…</div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="tab-overview">📊 概览</button>
+  <button class="tab-btn" data-tab="tab-progress">📈 训练进度</button>
+  <button class="tab-btn" data-tab="tab-plan">📋 训练计划</button>
+  <button class="tab-btn" data-tab="tab-diet">🍽️ 饮食计划</button>
+</nav>
+
+<div class="container">
+
+  <!-- 概览 -->
+  <div class="tab-content active" id="tab-overview">
+    <div class="grid grid-4">
+      <div class="card stat-card">
+        <div class="stat-num blue" id="ov-week">-</div>
+        <div class="stat-label">本周训练 / 计划 4 练</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-num green" id="ov-weight">-</div>
+        <div class="stat-label">最新体重 (kg)</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-num orange" id="ov-cal">-</div>
+        <div class="stat-label">今日摄入 (kcal)</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-num purple" id="ov-protein">-</div>
+        <div class="stat-label">今日蛋白质 (g)</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>最近训练</h3>
+      <div id="ov-recent"></div>
+    </div>
+  </div>
+
+  <!-- 训练进度 -->
+  <div class="tab-content" id="tab-progress">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>主项 e1RM 趋势（近 90 天）</h3>
+        <div class="chart-wrap"><canvas id="chart-e1rm"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>体重趋势（近 90 天）</h3>
+        <div class="chart-wrap"><canvas id="chart-weight"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>各肌群每周有效组数</h3>
+      <div class="chart-wrap"><canvas id="chart-volume"></canvas></div>
+    </div>
+  </div>
+
+  <!-- 训练计划 -->
+  <div class="tab-content" id="tab-plan">
+    <div id="plan-content"></div>
+  </div>
+
+  <!-- 饮食计划 -->
+  <div class="tab-content" id="tab-diet">
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>今日营养目标</h3>
+        <div id="diet-target"></div>
+      </div>
+      <div class="card">
+        <h3>今日饮食记录</h3>
+        <div id="diet-log"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>饮食目标设定</h3>
+      <p style="color:var(--muted);font-size:0.85em">通过 Hermes 说「记录饮食」或「设定今日目标 2500kcal 蛋白150g」即可录入。</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>Fitness 训练看板 · 数据更新于 <span id="footer-time">-</span> · Hermes Agent</footer>
+
+<script>
+let DATA = null;
+const MUSCLE_CN = { chest:'胸', back:'背', legs:'腿', shoulders:'肩', arms:'手臂', core:'核心', biceps:'二头', triceps:'三头' };
+const COLOR = {
+  chest:'#58a6ff', back:'#3fb950', legs:'#f85149', shoulders:'#a371f7', arms:'#d2991d', core:'#39d353', biceps:'#f778ba', triceps:'#8b949e'
+};
+
+async function loadData() {
+  try {
+    const r = await fetch('data.json', { cache:'no-store' });
+    DATA = await r.json();
+  } catch (e) {
+    DATA = null;
+  }
+  render();
+}
+
+function render() {
+  if (!DATA) {
+    document.getElementById('header-sub').textContent = '⚠️ 无法加载数据，请确认 data.json 存在';
+    return;
+  }
+  document.getElementById('header-sub').textContent = '数据更新于 ' + (DATA.generated_at || '-');
+  document.getElementById('footer-time').textContent = DATA.generated_at || '-';
+  renderOverview();
+  renderProgress();
+  renderPlan();
+  renderDiet();
+}
+
+function renderOverview() {
+  const d = DATA.derived || {};
+  document.getElementById('ov-week').textContent = (d.this_week_count ?? '-') + ' / ' + (d.plan_target ?? 4);
+  document.getElementById('ov-weight').textContent = d.latest_weight ?? '-';
+  document.getElementById('ov-cal').textContent = d.today_calories ?? '-';
+  document.getElementById('ov-protein').textContent = d.today_protein ?? '-';
+
+  const recent = DATA.recent_workouts || [];
+  const box = document.getElementById('ov-recent');
+  if (!recent.length) {
+    box.innerHTML = '<div class="empty">暂无训练记录。对 Hermes 说「记录训练」开始。</div>';
+    return;
+  }
+  let html = '<table><tr><th>日期</th><th>训练日</th><th>组数</th><th>状态</th></tr>';
+  recent.slice(0,10).forEach(w => {
+    const badge = w.status === 'confirmed' ? '<span class="badge badge-g">已确认</span>' : '<span class="badge badge-o">草稿</span>';
+    html += `<tr><td>${w.date}</td><td>Day ${w.day_type}</td><td>${w.set_count ?? '-'}</td><td>${badge}</td></tr>`;
+  });
+  html += '</table>';
+  box.innerHTML = html;
+}
+
+let charts = {};
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+function renderProgress() {
+  // e1RM 趋势
+  destroyChart('e1rm');
+  const trend = DATA.e1rm_trend || {};
+  const datasets = [];
+  let hasData = false;
+  Object.entries(trend).forEach(([name, rows]) => {
+    if (!rows || !rows.length) return;
+    hasData = true;
+    datasets.push({
+      label: name,
+      data: rows.map(r => ({ x: r.date, y: parseFloat(r.e1rm.toFixed(1)) })),
+      borderColor: COLOR[name] || '#58a6ff',
+      backgroundColor: 'transparent',
+      tension: 0.3,
+      spanGaps: true,
+    });
+  });
+  const ctx = document.getElementById('chart-e1rm');
+  if (!hasData) {
+    ctx.closest('.chart-wrap').innerHTML = '<div class="empty">数据不足，记录训练后生成 e1RM 曲线。</div>';
+  } else {
+    charts['e1rm'] = new Chart(ctx, {
+      type: 'line',
+      data: { datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: {
+          x: { type:'time', time:{ unit:'day' }, grid:{ color:'#30363d' }, ticks:{ color:'#8b949e' } },
+          y: { grid:{ color:'#30363d' }, ticks:{ color:'#8b949e' } },
+        },
+        plugins: { legend: { labels:{ color:'#c9d1d9' } } },
+      },
+    });
+  }
+
+  // 体重趋势
+  destroyChart('weight');
+  const bm = (DATA.body_metrics || []).slice().reverse().filter(b => b.weight_kg);
+  const ctxW = document.getElementById('chart-weight');
+  if (bm.length < 2) {
+    ctxW.closest('.chart-wrap').innerHTML = '<div class="empty">体重数据不足。</div>';
+  } else {
+    charts['weight'] = new Chart(ctxW, {
+      type: 'line',
+      data: {
+        labels: bm.map(b => b.date),
+        datasets: [{ label:'体重 kg', data: bm.map(b => b.weight_kg), borderColor:'#3fb950', backgroundColor:'transparent', tension:0.3, spanGaps:true }],
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { x:{ grid:{ color:'#30363d' }, ticks:{ color:'#8b949e' } }, y:{ grid:{ color:'#30363d' }, ticks:{ color:'#8b949e' } } },
+        plugins: { legend: { labels:{ color:'#c9d1d9' } } },
+      },
+    });
+  }
+
+  // 容量分布
+  destroyChart('volume');
+  const ws = DATA.weekly_sets || [];
+  const ctxV = document.getElementById('chart-volume');
+  if (!ws.length) {
+    ctxV.closest('.chart-wrap').innerHTML = '<div class="empty">暂无容量数据。</div>';
+  } else {
+    const weeks = [...new Set(ws.map(r => r.week))].sort();
+    const groups = [...new Set(ws.map(r => r.muscle_group))];
+    const datasets = groups.map(g => ({
+      label: MUSCLE_CN[g] || g,
+      data: weeks.map(w => {
+        const row = ws.find(r => r.week === w && r.muscle_group === g);
+        return row ? row.hard_sets : 0;
+      }),
+      backgroundColor: COLOR[g] || '#58a6ff',
+    }));
+    charts['volume'] = new Chart(ctxV, {
+      type: 'bar',
+      data: { labels: weeks, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        scales: { x:{ stacked:true, grid:{ color:'#30363d' }, ticks:{ color:'#8b949e' } }, y:{ stacked:true, grid:{ color:'#30363d' }, ticks:{ color:'#8b949e' } } },
+        plugins: { legend: { labels:{ color:'#c9d1d9' } } },
+      },
+    });
+  }
+}
+
+function renderPlan() {
+  const box = document.getElementById('plan-content');
+  const prog = DATA.program && DATA.program.program;
+  if (!prog) { box.innerHTML = '<div class="empty">无计划数据。</div>'; return; }
+  let html = '';
+  prog.days.forEach(d => {
+    html += `<div class="prog-day card"><h4>Day ${d.id} · ${d.name} <span style="color:var(--muted);font-weight:400;font-size:0.8em">${d.weekday || ''}</span></h4>`;
+    d.exercises.forEach(e => {
+      html += `<div class="prog-row"><span class="ex">${e.name}</span><span class="detail">${e.sets_reps} · RPE ${e.rpe ?? '-'} · 休息 ${e.rest}</span></div>`;
+    });
+    html += '</div>';
+  });
+  // 渐进超负荷
+  const po = prog.progressive_overload;
+  if (po) {
+    html += `<div class="card"><h3>渐进超负荷规则</h3>`;
+    (po.steps || []).forEach(s => { html += `<div class="prog-row"><span>${s}</span></div>`; });
+    html += `<p style="color:var(--orange);font-size:0.85em;margin-top:8px">卡住：${po.stall_rule || ''}</p>`;
+    html += `<p style="color:var(--muted);font-size:0.85em">减载：${po.deload || ''}</p>`;
+    if (po.deload_triggers) {
+      html += '<ul style="margin:8px 0 0 20px;font-size:0.82em;color:var(--muted)">';
+      po.deload_triggers.forEach(t => { html += `<li>${t}</li>`; });
+      html += '</ul>';
+    }
+    html += '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function renderDiet() {
+  const d = DATA.derived || {};
+  const targetBox = document.getElementById('diet-target');
+  const t = d.today_target;
+  if (!t) {
+    targetBox.innerHTML = '<div class="empty">今日未设定目标。</div>';
+  } else {
+    let html = '';
+    const items = [['热量', 'calories', 'kcal'], ['蛋白质', 'protein_g', 'g'], ['碳水', 'carbs_g', 'g'], ['脂肪', 'fat_g', 'g']];
+    const actual = { calories: d.today_calories, protein_g: d.today_protein };
+    items.forEach(([label, key, unit]) => {
+      const target = t[key] || 0;
+      const act = actual[key] || 0;
+      const pct = target > 0 ? Math.min(100, Math.round(act/target*100)) : 0;
+      html += `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:0.85em"><span>${label}</span><span>${act}/${target} ${unit} (${pct}%)</span></div><div class="diet-bar"><div style="width:${pct}%;background:${pct>100?'#f85149':'#3fb950'}"></div></div></div>`;
+    });
+    targetBox.innerHTML = html;
+  }
+
+  const logBox = document.getElementById('diet-log');
+  const meals = (DATA.meal_log || []).filter(m => m.date === (DATA.derived && DATA.derived.last_workout ? m.date : new Date().toISOString().slice(0,10)));
+  if (!meals.length) {
+    logBox.innerHTML = '<div class="empty">今日暂无饮食记录。</div>';
+    return;
+  }
+  let html = '<table><tr><th>餐次</th><th>食物</th><th>热量</th><th>蛋白</th></tr>';
+  meals.forEach(m => {
+    html += `<tr><td>${m.meal_type}</td><td>${m.food}</td><td>${m.calories ?? '-'}</td><td>${m.protein_g ?? '-'}</td></tr>`;
+  });
+  html += '</table>';
+  logBox.innerHTML = html;
+}
+
+// Tab 切换
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+loadData();
+</script>
+</body>
+</html>
