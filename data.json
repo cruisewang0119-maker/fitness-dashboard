@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-21 23:30:05",
+  "generated_at": "2026-09-26 23:30:06",
   "program": {
     "program": {
       "name": "四分化训练",
@@ -217,14 +217,30 @@
   "derived": {
     "this_week_count": 0,
     "plan_target": 4,
-    "last_workout": null,
+    "last_workout": {
+      "id": 1,
+      "date": "2026-09-07",
+      "day_type": "A",
+      "status": "draft",
+      "duration_min": null,
+      "set_count": 7
+    },
     "latest_weight": null,
     "today_calories": 0,
     "today_protein": 0,
     "today_meals_count": 0,
     "today_target": null
   },
-  "recent_workouts": [],
+  "recent_workouts": [
+    {
+      "id": 1,
+      "date": "2026-09-07",
+      "day_type": "A",
+      "status": "draft",
+      "duration_min": null,
+      "set_count": 7
+    }
+  ],
   "e1rm_trend": {
     "平板杠铃卧推": [],
     "杠铃深蹲": [],
@@ -233,7 +249,20 @@
     "引体向上": [],
     "杠铃划船": []
   },
-  "weekly_sets": [],
+  "weekly_sets": [
+    {
+      "week": "2026-W36",
+      "muscle_group": "chest",
+      "hard_sets": 3,
+      "tonnage": 489.59999999999997
+    },
+    {
+      "week": "2026-W36",
+      "muscle_group": "triceps",
+      "hard_sets": 4,
+      "tonnage": 238.0
+    }
+  ],
   "body_metrics": [],
   "diet_targets": [],
   "meal_log": [],
@@ -532,6 +561,15 @@
       "alias": "绳索二头,cable curl",
       "muscle_group": "biceps",
       "is_compound": 0,
+      "unit": "kg",
+      "increment": 2.5
+    },
+    {
+      "id": 34,
+      "name": "器械推胸",
+      "alias": "坐姿推胸机,chest press machine,器械卧推,推胸机,器械平举",
+      "muscle_group": "chest",
+      "is_compound": 1,
       "unit": "kg",
       "increment": 2.5
     }
